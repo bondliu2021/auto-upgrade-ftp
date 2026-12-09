@@ -1,0 +1,39 @@
+[package]
+name = "upgrade"
+version = "2.0.0"
+edition = "2021"
+description = "FTP 自动升级程序（32 位 x86）"
+build = "build.rs"
+
+[dependencies]
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "links",
+] }
+suppaftp = "13.1"
+jiff = "1"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+crc32fast = "1"
+clap = { version = "4", default-features = false, features = ["derive", "std"] }
+flume = "0.12"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+raw-window-handle = "0.6"
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+strip = true
